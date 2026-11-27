@@ -50,12 +50,6 @@ public class PostWork extends ProgramTransformer {
     @Override
     public ProgramElement[] transform(ProgramElement pe, Services services,
             SVInstantiations svInst) {
-        final ProgramVariable newObject =
-            (ProgramVariable) (schema ? svInst.getInstantiation((SchemaVariable) body()) : body());
-
-        final ProgramVariable initialized = services.getJavaInfo().getAttribute(
-            PipelineConstants.IMPLICIT_INITIALIZED, services.getJavaInfo().getJavaLangObject());
-        return new ProgramElement[] { KeYJavaASTFactory.assign(
-            KeYJavaASTFactory.fieldReference(newObject, initialized), BooleanLiteral.TRUE) };
+        return new ProgramElement[] { KeYJavaASTFactory.emptyStatement() };
     }
 }

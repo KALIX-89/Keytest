@@ -54,9 +54,6 @@ public class CreateBuilder extends JavaTransformerAbstract {
      */
     private BlockStmt createBody() {
         var block = new BlockStmt();
-        block.addStatement(
-            assign(attribute(new ThisExpr(), PipelineConstants.IMPLICIT_INITIALIZED),
-                new BooleanLiteralExpr(false)));
         block.addStatement(call(PipelineConstants.IMPLICIT_OBJECT_PREPARE_ENTER));
         block.addStatement(new ReturnStmt(new ThisExpr()));
         return block;
